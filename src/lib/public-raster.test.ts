@@ -64,6 +64,10 @@ describe("fetchPublicRaster policy", () => {
     "https://assets.example:8443/logo.png",
     "http://assets.example:443/logo.png",
     "https://logo.local/image.png",
+    "https://localhost./logo.png",
+    "https://app.localhost./logo.png",
+    "https://logo.local./image.png",
+    "https://metadata.google.internal./logo.png",
   ])("rejects an invalid target before DNS: %s", async (url) => {
     const deps = dependencies();
     const fetchRaster = createPublicRasterFetcher(deps);
